@@ -1,0 +1,40 @@
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
+
+const inter = Inter({ subsets: ['latin'] })
+
+export const metadata: Metadata = {
+  title: 'MyPortfolio - 个人作品集',
+  description: '一个展示个人项目和技能的作品集网站',
+  keywords: ['portfolio', 'developer', 'projects', 'typescript', 'go'],
+  authors: [{ name: 'Your Name' }],
+  metadataBase: new URL('http://localhost:3000'),
+  openGraph: {
+    title: 'MyPortfolio - 个人作品集',
+    description: '一个展示个人项目和技能的作品集网站',
+    type: 'website',
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="zh-CN">
+      <body className={inter.className}>
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  )
+}

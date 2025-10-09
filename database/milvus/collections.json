@@ -1,0 +1,67 @@
+{
+  "collections": [
+    {
+      "name": "projects",
+      "description": "项目向量集合，用于相似性搜索和推荐",
+      "fields": [
+        {
+          "name": "id",
+          "type": "VarChar",
+          "max_length": 100,
+          "is_primary_key": true
+        },
+        {
+          "name": "title_vector",
+          "type": "FloatVector",
+          "dim": 768
+        },
+        {
+          "name": "description_vector",
+          "type": "FloatVector",
+          "dim": 768
+        },
+        {
+          "name": "technologies_vector",
+          "type": "FloatVector",
+          "dim": 768
+        },
+        {
+          "name": "title",
+          "type": "VarChar",
+          "max_length": 200
+        },
+        {
+          "name": "technologies",
+          "type": "VarChar",
+          "max_length": 500
+        }
+      ],
+      "indexes": [
+        {
+          "field_name": "title_vector",
+          "index_type": "IVF_FLAT",
+          "metric_type": "COSINE",
+          "params": {
+            "nlist": 1024
+          }
+        },
+        {
+          "field_name": "description_vector",
+          "index_type": "IVF_FLAT",
+          "metric_type": "COSINE",
+          "params": {
+            "nlist": 1024
+          }
+        },
+        {
+          "field_name": "technologies_vector",
+          "index_type": "IVF_FLAT",
+          "metric_type": "COSINE",
+          "params": {
+            "nlist": 1024
+          }
+        }
+      ]
+    }
+  ]
+}
