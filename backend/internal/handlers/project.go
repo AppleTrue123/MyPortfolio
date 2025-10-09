@@ -2,17 +2,29 @@ package handlers
 
 import (
 	"net/http"
+	"strconv"
 
 	"portfolio-backend/internal/services"
 
 	"github.com/gin-gonic/gin"
 )
 
-// GetProjects 获取所有项目
+// GetProjects 获取所有项目（分页）
 func GetProjects(service *services.ProjectService) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		// TODO: 实现获取项目列表逻辑
-		c.JSON(http.StatusOK, gin.H{"projects": []interface{}{}})
+		page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
+		limit, _ := strconv.Atoi(c.DefaultQuery("limit", "10"))
+
+		items, total := service.GetProjects(page, limit)
+		hasMore := page*limit < total
+
+		c.JSON(http.StatusOK, gin.H{
+			"data":    items,
+			"total":   total,
+			"page":    page,
+			"limit":   limit,
+			"hasMore": hasMore,
+		})
 	}
 }
 
@@ -20,33 +32,44 @@ func GetProjects(service *services.ProjectService) gin.HandlerFunc {
 func GetProject(service *services.ProjectService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		id := c.Param("id")
-		// TODO: 实现获取单个项目逻辑
-		c.JSON(http.StatusOK, gin.H{"id": id, "message": "Project not implemented yet"})
+		if p, ok := service.GetProject(id); ok {
+			c.JSON(http.StatusOK, p)
+			return
+		}
+		c.JSON(http.StatusNotFound, gin.H{"error": "project not found"})
 	}
 }
 
-// CreateProject 创建项目
+// GetFeaturedProjects 获取精选项目
+func GetFeaturedProjects(service *services.ProjectService) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.JSON(http.StatusOK, service.GetFeatured())
+	}
+}
+
+// SearchProjects 搜索项目
+func SearchProjects(service *services.ProjectService) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		q := c.Query("q")
+		c.JSON(http.StatusOK, service.Search(q))
+	}
+}
+
+// CreateProject/UpdateProject/DeleteProject 在后续接入存储后实现
 func CreateProject(service *services.ProjectService) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		// TODO: 实现创建项目逻辑
-		c.JSON(http.StatusCreated, gin.H{"message": "Project creation not implemented yet"})
+		c.JSON(http.StatusNotImplemented, gin.H{"message": "not implemented"})
 	}
 }
 
-// UpdateProject 更新项目
 func UpdateProject(service *services.ProjectService) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		id := c.Param("id")
-		// TODO: 实现更新项目逻辑
-		c.JSON(http.StatusOK, gin.H{"id": id, "message": "Project update not implemented yet"})
+		c.JSON(http.StatusNotImplemented, gin.H{"message": "not implemented"})
 	}
 }
 
-// DeleteProject 删除项目
 func DeleteProject(service *services.ProjectService) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		id := c.Param("id")
-		// TODO: 实现删除项目逻辑
-		c.JSON(http.StatusOK, gin.H{"id": id, "message": "Project deletion not implemented yet"})
+		c.JSON(http.StatusNotImplemented, gin.H{"message": "not implemented"})
 	}
 }

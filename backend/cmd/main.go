@@ -36,6 +36,8 @@ func main() {
 		public := api.Group("/public")
 		{
 			public.GET("/projects", handlers.GetProjects(projectService))
+			public.GET("/projects/featured", handlers.GetFeaturedProjects(projectService))
+			public.GET("/projects/search", handlers.SearchProjects(projectService))
 			public.GET("/projects/:id", handlers.GetProject(projectService))
 			public.GET("/profile", handlers.GetProfile(profileService))
 		}
