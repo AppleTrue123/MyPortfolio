@@ -7,14 +7,14 @@ import { Footer } from '@/components/layout/Footer'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'MyPortfolio - 个人作品集',
-  description: '一个展示个人项目和技能的作品集网站',
+  title: 'MyPortfolio',
+  description: 'Demonstration of my past experiences, achievements and skills',
   keywords: ['portfolio', 'developer', 'projects', 'typescript', 'go'],
   authors: [{ name: 'Your Name' }],
   metadataBase: new URL('http://localhost:3000'),
   openGraph: {
-    title: 'MyPortfolio - 个人作品集',
-    description: '一个展示个人项目和技能的作品集网站',
+    title: 'MyPortfolio',
+    description: 'Demonstration of my past experiences, achievements and skills',
     type: 'website',
   },
 }

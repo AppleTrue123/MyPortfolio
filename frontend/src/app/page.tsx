@@ -12,18 +12,18 @@ export default function Home() {
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            欢迎来到我的
-            <span className="text-primary-600">作品集</span>
+            WELCOME TO MY PORTFOLIO
+            <span className="text-primary-600">PORTFOLIO</span>
           </h1>
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            我是全栈开发者，专注于使用现代技术栈构建高质量的应用
+            Focusing on building high-quality applications using modern technologies
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/projects">
-              <Button size="lg">查看项目</Button>
+              <Button size="lg">Projects</Button>
             </Link>
             <Link href="/about">
-              <Button variant="outline" size="lg">了解更多</Button>
+              <Button variant="outline" size="lg">More about me</Button>
             </Link>
           </div>
         </div>
@@ -33,9 +33,9 @@ export default function Home() {
       <section className="py-16 px-4 bg-gray-50">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">精选项目</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Special Projects</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              这里展示我最引以为豪的项目，每个项目都体现了我的技术能力和创新思维
+              showcase my proudest projects, each project reflects my technical capabilities and innovative thinking
             </p>
           </div>
           
@@ -66,8 +66,8 @@ export default function Home() {
 
             <Card>
               <CardHeader>
-                <CardTitle>项目标题</CardTitle>
-                <CardDescription>项目描述</CardDescription>
+                <CardTitle>Project Title</CardTitle>
+                <CardDescription>Description</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -86,8 +86,8 @@ export default function Home() {
 
             <Card>
               <CardHeader>
-                <CardTitle>项目标题</CardTitle>
-                <CardDescription>项目描述</CardDescription>
+                <CardTitle>Project Title</CardTitle>
+                <CardDescription>Description</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -107,7 +107,7 @@ export default function Home() {
 
           <div className="text-center mt-12">
             <Link href="/projects">
-              <Button variant="outline">查看所有项目</Button>
+              <Button variant="outline">All Projects</Button>
             </Link>
           </div>
         </div>
@@ -117,9 +117,9 @@ export default function Home() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">技术栈</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">My Tech Stack</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              我使用现代技术栈来构建高效、可扩展的应用程序
+              Utilizing modern technologies to build efficient, scalable applications
             </p>
           </div>
           
