@@ -1,0 +1,27 @@
+# Binaries
+/app
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# VCS
+.git
+.gitignore
+
+# Editor/OS
+.vscode
+.idea
+.DS_Store
+
+# Go workspace
+go.work
+
+# Node stuff (not needed)
+node_modules
+
+# Env
+.env

@@ -5,13 +5,15 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/api/v1/public/projects
+  url: {{baseUrl}}/api/v1/public/projects?page={{page}}&limit={{limit}}
   body: none
   auth: none
 }
 
 vars:pre-request {
   baseUrl: http://localhost:8080
+  page: 1
+  limit: 10
 }
 
 tests {
@@ -19,7 +21,13 @@ tests {
     expect(res.getStatus()).to.equal(200);
   });
   
-  test("Response is an array", function() {
-    expect(res.getBody()).to.be.an('array');
+  test("Response has pagination shape", function() {
+    const body = res.getBody();
+    expect(body).to.have.property('data');
+    expect(body.data).to.be.an('array');
+    expect(body).to.have.property('total');
+    expect(body).to.have.property('page');
+    expect(body).to.have.property('limit');
+    expect(body).to.have.property('hasMore');
   });
 }
