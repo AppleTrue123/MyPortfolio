@@ -10,7 +10,7 @@ import { ProjectGridSkeleton } from '@/components/ui/Skeleton'
 interface ProjectGridProps {
   projects: Project[]
   loading?: boolean
-  error?: string
+  error?: string | null
   onViewDetails?: (project: Project) => void
   className?: string
 }
