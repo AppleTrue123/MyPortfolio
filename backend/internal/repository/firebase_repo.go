@@ -10,7 +10,7 @@ import (
 
 type FirebaseRepo struct {
 	client *firestore.Client
-}gud
+}
 
 func NewFirebaseRepo(client *firestore.Client) *FirebaseRepo {
 	return &FirebaseRepo{client: client}
