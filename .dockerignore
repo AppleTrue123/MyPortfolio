@@ -1,0 +1,47 @@
+# Node modules
+node_modules
+frontend/node_modules
+
+# Build outputs
+frontend/.next
+frontend/out
+frontend/dist
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+*.md
+
+# Test files
+**/*_test.go
+**/*.test.js
+**/*.test.ts
+**/*.test.tsx
+
+# Logs
+*.log
+logs
+
+# Temporary files
+tmp
+temp
