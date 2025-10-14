@@ -1,9 +1,11 @@
-'use client';
+'use client'
 
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Menu, X } from 'lucide-react';
+
+// Force deployment update
 
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
