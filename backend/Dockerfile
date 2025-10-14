@@ -5,11 +5,11 @@ WORKDIR /src
 RUN apk add --no-cache git ca-certificates tzdata
 
 # Go modules
-COPY go.mod go.sum ./
+COPY backend/go.mod backend/go.sum ./
 RUN go mod download
 
 # Copy source
-COPY . .
+COPY backend/ .
 
 # Build static binary
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o app ./cmd/main.go

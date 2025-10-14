@@ -4,7 +4,7 @@ kill_signal = "SIGTERM"
 kill_timeout = "5s"
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = "backend/Dockerfile"
 
 [env]
   GIN_MODE = "release"
