@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  // output: 'export',
   images: {
     domains: ['firebasestorage.googleapis.com', 'images.unsplash.com'],
     unoptimized: true,
