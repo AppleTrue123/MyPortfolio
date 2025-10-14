@@ -10,7 +10,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { Alert, AlertDescription } from '@/components/ui/Alert'
 import { ExternalLink, Github, Calendar, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
-import { useToast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui/Toast'
 
 export default function ProjectDetailsPage() {
   const params = useParams()
@@ -19,7 +19,7 @@ export default function ProjectDetailsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const { toast } = useToast()
+  
 
   useEffect(() => {
     const fetchProject = async () => {
@@ -40,7 +40,7 @@ export default function ProjectDetailsPage() {
     if (projectId) {
       fetchProject()
     }
-  }, [projectId, toast])
+  }, [projectId])
 
   const handleImageNavigation = (direction: 'prev' | 'next') => {
     if (!project?.images || project.images.length <= 1) return
