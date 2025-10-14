@@ -1,12 +1,27 @@
 package services
 
+import (
+	"context"
+	"portfolio-backend/internal/models"
+)
+
+type ProfileRepository interface {
+	GetProfile(ctx context.Context) (*models.Profile, error)
+	UpdateProfile(ctx context.Context, req *models.UpdateProfileRequest) (*models.Profile, error)
+}
+
 type ProfileService struct {
-	// 这里可以添加依赖，如数据库连接等
+	repo ProfileRepository
 }
 
-func NewProfileService() *ProfileService {
-	return &ProfileService{}
+func NewProfileService(repo ProfileRepository) *ProfileService {
+	return &ProfileService{repo: repo}
 }
 
-// 这里将实现个人资料相关的业务逻辑方法
-// 目前只是占位符，避免编译错误
+func (s *ProfileService) GetProfile(ctx context.Context) (*models.Profile, error) {
+	return s.repo.GetProfile(ctx)
+}
+
+func (s *ProfileService) UpdateProfile(ctx context.Context, req *models.UpdateProfileRequest) (*models.Profile, error) {
+	return s.repo.UpdateProfile(ctx, req)
+}

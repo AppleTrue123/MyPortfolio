@@ -1,43 +1,27 @@
-import { useState, useEffect } from 'react';
-import { profileService } from '@/services/profileService';
-import { Profile } from '@/types';
+import { useState, useEffect } from 'react'
+import { apiClient, Profile } from '@/lib/api'
 
-export const useProfile = () => {
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export function useProfile() {
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        setLoading(true);
-        setError(null);
-        const data = await profileService.getProfile();
-        setProfile(data);
+        setLoading(true)
+        setError(null)
+        const result = await apiClient.getProfile()
+        setProfile(result)
       } catch (err) {
-        setError(err instanceof Error ? err.message : '获取个人资料失败');
+        setError(err instanceof Error ? err.message : 'Failed to fetch profile')
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
-
-    fetchProfile();
-  }, []);
-
-  const updateProfile = async (data: Partial<Profile>) => {
-    try {
-      setLoading(true);
-      setError(null);
-      const updatedProfile = await profileService.updateProfile(data);
-      setProfile(updatedProfile);
-      return updatedProfile;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : '更新个人资料失败');
-      throw err;
-    } finally {
-      setLoading(false);
     }
-  };
 
-  return { profile, loading, error, updateProfile };
-};
+    fetchProfile()
+  }, [])
+
+  return { profile, loading, error }
+}

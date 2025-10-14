@@ -1,4 +1,4 @@
-app = "your-fly-app-name"
+app = "myportfolio-backend"
 primary_region = "sin"
 kill_signal = "SIGTERM"
 kill_timeout = "5s"
@@ -47,3 +47,5 @@ kill_timeout = "5s"
     timeout = "2s"
     method = "get"
     path = "/health"
+
+

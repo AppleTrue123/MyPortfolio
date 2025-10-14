@@ -1,98 +1,67 @@
 package services
 
 import (
-	"strings"
-	"time"
-
+	"context"
 	"portfolio-backend/internal/models"
+	"portfolio-backend/internal/vector"
 )
 
+type ProjectRepository interface {
+	GetProjects(ctx context.Context, page, limit int) ([]models.Project, int, error)
+	GetFeatured(ctx context.Context) ([]models.Project, error)
+	GetProject(ctx context.Context, id string) (*models.Project, error)
+	CreateProject(ctx context.Context, req *models.CreateProjectRequest) (*models.Project, error)
+	UpdateProject(ctx context.Context, id string, req *models.UpdateProjectRequest) (*models.Project, error)
+	DeleteProject(ctx context.Context, id string) error
+}
+
 type ProjectService struct {
-	projects []models.Project
+	repo     ProjectRepository
+	milvus   *vector.MilvusClient
+	embedder *vector.EmbedderStub
 }
 
-func NewProjectService() *ProjectService {
-	// 初始化一些示例数据，后续可替换为 Firebase/Milvus 数据
-	now := time.Now()
-	demo := []models.Project{
-		{
-			ID:           "project-1",
-			Title:        "个人网站",
-			Description:  "使用 Next.js、TypeScript 和 Go 构建的个人作品集网站",
-			Technologies: []string{"Next.js", "TypeScript", "Go", "Tailwind"},
-			Images:       []string{},
-			GithubURL:    "https://github.com/your/repo1",
-			LiveURL:      "",
-			Featured:     true,
-			CreatedAt:    now,
-			UpdatedAt:    now,
-		},
-		{
-			ID:           "project-2",
-			Title:        "后端API服务",
-			Description:  "使用 Gin 实现的轻量级REST API",
-			Technologies: []string{"Go", "Gin"},
-			Images:       []string{},
-			GithubURL:    "https://github.com/your/repo2",
-			LiveURL:      "",
-			Featured:     false,
-			CreatedAt:    now,
-			UpdatedAt:    now,
-		},
-	}
-
-	return &ProjectService{projects: demo}
+func NewProjectService(repo ProjectRepository) *ProjectService {
+	return &ProjectService{repo: repo}
 }
 
-func (s *ProjectService) GetProjects(page, limit int) (items []models.Project, total int) {
-	total = len(s.projects)
-	if limit <= 0 {
-		limit = 10
-	}
-	if page <= 0 {
-		page = 1
-	}
-	start := (page - 1) * limit
-	if start >= total {
-		return []models.Project{}, total
-	}
-	end := start + limit
-	if end > total {
-		end = total
-	}
-	return s.projects[start:end], total
+func (s *ProjectService) WithVector(m *vector.MilvusClient, e *vector.EmbedderStub) *ProjectService {
+	s.milvus = m
+	s.embedder = e
+	return s
 }
 
-func (s *ProjectService) GetProject(id string) (*models.Project, bool) {
-	for i := range s.projects {
-		if s.projects[i].ID == id {
-			return &s.projects[i], true
-		}
-	}
-	return nil, false
+func (s *ProjectService) GetProjects(ctx context.Context, page, limit int) ([]models.Project, int, error) {
+	return s.repo.GetProjects(ctx, page, limit)
 }
 
-func (s *ProjectService) GetFeatured() []models.Project {
-	var res []models.Project
-	for _, p := range s.projects {
-		if p.Featured {
-			res = append(res, p)
-		}
+func (s *ProjectService) GetProject(ctx context.Context, id string) (*models.Project, bool) {
+	p, err := s.repo.GetProject(ctx, id)
+	if err != nil || p == nil {
+		return nil, false
 	}
-	return res
+	return p, true
 }
 
-func (s *ProjectService) Search(query string) []models.Project {
-	q := strings.ToLower(strings.TrimSpace(query))
-	if q == "" {
+func (s *ProjectService) GetFeatured(ctx context.Context) []models.Project {
+	items, err := s.repo.GetFeatured(ctx)
+	if err != nil {
 		return []models.Project{}
 	}
-	var res []models.Project
-	for _, p := range s.projects {
-		if strings.Contains(strings.ToLower(p.Title), q) ||
-			strings.Contains(strings.ToLower(p.Description), q) {
-			res = append(res, p)
-		}
-	}
-	return res
+	return items
+}
+
+// CreateProject creates a new project
+func (s *ProjectService) CreateProject(ctx context.Context, req *models.CreateProjectRequest) (*models.Project, error) {
+	return s.repo.CreateProject(ctx, req)
+}
+
+// UpdateProject updates an existing project
+func (s *ProjectService) UpdateProject(ctx context.Context, id string, req *models.UpdateProjectRequest) (*models.Project, error) {
+	return s.repo.UpdateProject(ctx, id, req)
+}
+
+// DeleteProject deletes a project
+func (s *ProjectService) DeleteProject(ctx context.Context, id string) error {
+	return s.repo.DeleteProject(ctx, id)
 }

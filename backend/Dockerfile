@@ -29,3 +29,5 @@ EXPOSE 8080
 # Run
 USER nonroot:nonroot
 ENTRYPOINT ["/app/app"]
+
+

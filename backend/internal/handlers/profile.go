@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"net/http"
 
 	"portfolio-backend/internal/models"
@@ -12,7 +13,10 @@ import (
 // GetProfile 获取个人资料
 func GetProfile(service *services.ProfileService) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		// 返回一个占位Profile，后续接入Firebase
+		if prof, err := service.GetProfile(context.Background()); err == nil && prof != nil {
+			c.JSON(http.StatusOK, prof)
+			return
+		}
 		c.JSON(http.StatusOK, models.Profile{
 			ID:     "me",
 			Name:   "Your Name",
@@ -31,7 +35,18 @@ func GetProfile(service *services.ProfileService) gin.HandlerFunc {
 // UpdateProfile 更新个人资料
 func UpdateProfile(service *services.ProfileService) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		// 先返回501，等接入Firebase后实现
-		c.JSON(http.StatusNotImplemented, gin.H{"message": "not implemented"})
+		var req models.UpdateProfileRequest
+		if err := c.ShouldBindJSON(&req); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+			return
+		}
+
+		profile, err := service.UpdateProfile(context.Background(), &req)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update profile"})
+			return
+		}
+
+		c.JSON(http.StatusOK, profile)
 	}
 }

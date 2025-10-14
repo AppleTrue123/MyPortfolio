@@ -20,8 +20,14 @@ tests {
   });
   
   test("Response contains profile data", function() {
-    expect(res.getBody()).to.have.property('name');
-    expect(res.getBody()).to.have.property('title');
-    expect(res.getBody()).to.have.property('bio');
+    const profile = res.getBody();
+    expect(profile).to.have.property('id');
+    expect(profile).to.have.property('name');
+    expect(profile).to.have.property('title');
+    expect(profile).to.have.property('bio');
+    expect(profile).to.have.property('skills');
+    expect(profile).to.have.property('socialLinks');
+    expect(profile.skills).to.be.an('array');
+    expect(profile.socialLinks).to.be.an('object');
   });
 }

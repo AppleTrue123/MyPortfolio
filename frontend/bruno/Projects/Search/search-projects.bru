@@ -23,4 +23,17 @@ tests {
   test("Response is an array", function() {
     expect(res.getBody()).to.be.an('array');
   });
+  
+  test("Search results have required fields", function() {
+    const projects = res.getBody();
+    if (projects.length > 0) {
+      const project = projects[0];
+      expect(project).to.have.property('id');
+      expect(project).to.have.property('title');
+      expect(project).to.have.property('description');
+      expect(project).to.have.property('technologies');
+      expect(project.technologies).to.be.an('array');
+    }
+  });
 }
+

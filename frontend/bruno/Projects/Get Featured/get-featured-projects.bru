@@ -22,4 +22,17 @@ tests {
   test("Response is an array", function() {
     expect(res.getBody()).to.be.an('array');
   });
+  
+  test("Featured projects have required fields", function() {
+    const projects = res.getBody();
+    if (projects.length > 0) {
+      const project = projects[0];
+      expect(project).to.have.property('id');
+      expect(project).to.have.property('title');
+      expect(project).to.have.property('description');
+      expect(project).to.have.property('featured');
+      expect(project.featured).to.equal(true);
+    }
+  });
 }
+
