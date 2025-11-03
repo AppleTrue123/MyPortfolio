@@ -1,23 +1,8 @@
 package middleware
 
-import (
-	"log"
-	"time"
+import "github.com/gin-gonic/gin"
 
-	"github.com/gin-gonic/gin"
-)
-
-// Logger 日志中间件
+// Logger returns Gin's standard request logging middleware.
 func Logger() gin.HandlerFunc {
-	return gin.LoggerWithFormatter(func(param gin.LogFormatterParams) string {
-		log.Printf("[%s] %s %s %d %s %s\n",
-			param.TimeStamp.Format(time.RFC3339),
-			param.Method,
-			param.Path,
-			param.StatusCode,
-			param.Latency,
-			param.ClientIP,
-		)
-		return ""
-	})
+	return gin.Logger()
 }

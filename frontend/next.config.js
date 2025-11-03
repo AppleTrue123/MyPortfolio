@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // output: 'export',
+  
   images: {
     domains: ['firebasestorage.googleapis.com', 'images.unsplash.com'],
     unoptimized: true,
@@ -14,6 +15,8 @@ const nextConfig = {
     NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || 'your-sender-id',
     NEXT_PUBLIC_FIREBASE_APP_ID: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || 'your-app-id',
   },
+  
 }
 
 module.exports = nextConfig
+
