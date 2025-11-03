@@ -15,32 +15,17 @@ export const Footer: React.FC = () => {
               <span className="text-xl font-bold">MyPortfolio</span>
             </div>
             <p className="text-gray-600 text-sm">
-              一个展示个人项目和技能的作品集网站
+              My Portfolio Website
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="font-semibold">快速链接</h3>
+            <h3 className="font-semibold">Quick Link</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/" className="text-gray-600 hover:text-gray-900">
-                  首页
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="text-gray-600 hover:text-gray-900">
-                  项目
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-gray-600 hover:text-gray-900">
-                  关于我
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-gray-600 hover:text-gray-900">
-                  联系
+                  Main Page
                 </Link>
               </li>
             </ul>
@@ -48,21 +33,21 @@ export const Footer: React.FC = () => {
 
           {/* Projects */}
           <div className="space-y-4">
-            <h3 className="font-semibold">项目分类</h3>
+            <h3 className="font-semibold">Project Category</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/projects?category=web" className="text-gray-600 hover:text-gray-900">
-                  Web应用
+                  Web Application
                 </Link>
               </li>
               <li>
                 <Link href="/projects?category=mobile" className="text-gray-600 hover:text-gray-900">
-                  移动应用
+                  Game Application
                 </Link>
               </li>
               <li>
-                <Link href="/projects?category=backend" className="text-gray-600 hover:text-gray-900">
-                  后端服务
+                  <Link href="/projects?category=backend" className="text-gray-600 hover:text-gray-900">
+                    后端服务
                 </Link>
               </li>
               <li>

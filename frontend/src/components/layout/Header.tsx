@@ -30,41 +30,16 @@ export const Header: React.FC = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="text-gray-600 hover:text-gray-900 transition-colors"
             >
               Home
             </Link>
-            <Link 
-              href="/projects" 
-              className="text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              Projects
-            </Link>
-            <Link 
-              href="/about" 
-              className="text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              About
-            </Link>
-            <Link 
-              href="/contact" 
-              className="text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              Contact
-            </Link>
           </nav>
 
           {/* Desktop CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Button variant="outline" size="sm">
-              Login
-            </Button>
-            <Button size="sm">
-              Start Project
-            </Button>
-          </div>
+          <div className="hidden md:flex items-center space-x-4" />
 
           {/* Mobile Menu Button */}
           <button
@@ -84,42 +59,13 @@ export const Header: React.FC = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden border-t border-gray-200 bg-white">
             <nav className="px-4 py-4 space-y-4">
-              <Link 
-                href="/" 
+              <Link
+                href="/"
                 className="block text-gray-600 hover:text-gray-900 transition-colors py-2"
                 onClick={closeMobileMenu}
               >
                 Home
               </Link>
-              <Link 
-                href="/projects" 
-                className="block text-gray-600 hover:text-gray-900 transition-colors py-2"
-                onClick={closeMobileMenu}
-              >
-                Projects
-              </Link>
-              <Link 
-                href="/about" 
-                className="block text-gray-600 hover:text-gray-900 transition-colors py-2"
-                onClick={closeMobileMenu}
-              >
-                About
-              </Link>
-              <Link 
-                href="/contact" 
-                className="block text-gray-600 hover:text-gray-900 transition-colors py-2"
-                onClick={closeMobileMenu}
-              >
-                Contact
-              </Link>
-              <div className="pt-4 space-y-2">
-                <Button variant="outline" size="sm" className="w-full">
-                  Login
-                </Button>
-                <Button size="sm" className="w-full">
-                  Start Project
-                </Button>
-              </div>
             </nav>
           </div>
         )}

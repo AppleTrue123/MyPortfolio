@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // output: 'export',
+  output: 'export',
   
   images: {
     domains: ['firebasestorage.googleapis.com', 'images.unsplash.com'],
@@ -17,6 +17,7 @@ const nextConfig = {
   },
   
 }
+export default nextConfig;
 
 module.exports = nextConfig
 
