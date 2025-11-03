@@ -2,7 +2,7 @@
 
 import { ProjectGrid } from '@/components/ProjectGrid'
 import { useProjects } from '@/hooks/useProjects'
-import { Spinner } from '@/components/ui/Spinner'
+import { WarmupSpinner } from '@/components/ui/WarmupSpinner'
 import { Alert, AlertDescription } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { useState } from 'react'
@@ -76,7 +76,7 @@ export default function ProjectsPage() {
         {/* Loading State */}
         {loading && (
           <div className="flex justify-center items-center py-12">
-            <Spinner size="lg" />
+            <WarmupSpinner />
           </div>
         )}
 

@@ -57,17 +57,45 @@ class ApiClient {
       ...options,
     };
 
-    try {
-      const response = await fetch(url, config);
+    const maxAttempts = 6;
+    let attempt = 0;
+    const backoff = (n: number) => Math.min(8000, 500 * Math.pow(2, n));
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+    // eslint-disable-next-line no-constant-condition
+    while (true) {
+      try {
+        const response = await fetch(url, config);
+        if (!response.ok) {
+          let errorMessage = `HTTP error! status: ${response.status}`;
+          try {
+            const errorData = await response.json();
+            // @ts-ignore
+            errorMessage = errorData?.message || errorData?.error || errorMessage;
+          } catch {}
+
+          if ([502, 503, 504, 522, 524].includes(response.status) && attempt < maxAttempts) {
+            const delay = backoff(attempt);
+            await new Promise((r) => setTimeout(r, delay));
+            attempt++;
+            continue;
+          }
+          throw new Error(errorMessage);
+        }
+        return await response.json();
+      } catch (error) {
+        const isNetworkError = error instanceof TypeError || (error as any)?.message?.includes('Network error');
+        if (isNetworkError && attempt < maxAttempts) {
+          const delay = backoff(attempt);
+          await new Promise((r) => setTimeout(r, delay));
+          attempt++;
+          continue;
+        }
+        console.error("API request failed:", error);
+        if (isNetworkError) {
+          throw new Error("Network error: server may be waking up. Please wait and try again.");
+        }
+        throw error as Error;
       }
-
-      return await response.json();
-    } catch (error) {
-      console.error("API request failed:", error);
-      throw error;
     }
   }
 

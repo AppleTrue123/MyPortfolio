@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Project } from '@/types/project'
 import { apiClient } from '@/lib/api'
-import { Spinner } from '@/components/ui/Spinner'
+import { WarmupSpinner } from '@/components/ui/WarmupSpinner'
 import { Alert, AlertDescription } from '@/components/ui/Alert'
 import { toast } from '@/components/ui/Toast'
 import { Button } from '@/components/ui/Button'
@@ -64,7 +64,7 @@ export default function ProjectDetailsClient({ id: propId, project: initialProje
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
         <div className="container mx-auto px-4 py-16">
           <div className="flex justify-center items-center py-12">
-            <Spinner size="lg" />
+            <WarmupSpinner />
           </div>
         </div>
       </div>

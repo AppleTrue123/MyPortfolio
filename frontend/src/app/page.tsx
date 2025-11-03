@@ -4,7 +4,7 @@ import { ProfileCard } from '@/components/ProfileCard'
 import { ProjectGrid } from '@/components/ProjectGrid'
 import { useProfile } from '@/hooks/useProfile'
 import { useFeaturedProjects } from '@/hooks/useProjects'
-import { Spinner } from '@/components/ui/Spinner'
+import { WarmupSpinner } from '@/components/ui/WarmupSpinner'
 import { Alert, AlertDescription } from '@/components/ui/Alert'
 
 export default function Home() {
@@ -23,7 +23,7 @@ export default function Home() {
         <section>
           {profileLoading ? (
             <div className="flex justify-center items-center py-12">
-              <Spinner size="lg" />
+              <WarmupSpinner />
             </div>
           ) : profileError ? (
             <Alert variant="destructive">
