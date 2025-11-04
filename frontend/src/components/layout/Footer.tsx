@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/#projects" className="text-gray-600 hover:text-gray-900">
-                  后端服务
+                  Backend
                 </Link>
               </li>
               <li>
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
 
           {/* Contact */}
           <div className="space-y-4">
-            <h3 className="font-semibold">联系方式</h3>
+            <h3 className="font-semibold">Contact</h3>
             <div className="space-y-2 text-sm">
               <p className="text-gray-600">your.email@example.com</p>
               <div className="flex space-x-4">

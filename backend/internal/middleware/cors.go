@@ -8,7 +8,10 @@ import (
 func CORS() gin.HandlerFunc {
 	// 仅允许来自 Cloudflare Pages（以及你可能的自定义域）的跨域请求
 	allowedOrigins := map[string]bool{
-		"https://johnngportfolio25.pages.dev": true,
+		"http://localhost:3000":               true, // local dev
+		"https://johnngportfolio25.pages.dev": true, // Cloudflare Pages preview/prod
+		"https://johnngportfolio25.com":       true, // custom domain
+		"https://www.johnngportfolio25.com":   true, // custom domain (www)
 	}
 
 	return func(c *gin.Context) {
