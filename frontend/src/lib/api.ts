@@ -70,10 +70,14 @@ class ApiClient {
           try {
             const errorData = await response.json();
             // @ts-ignore
-            errorMessage = errorData?.message || errorData?.error || errorMessage;
+            errorMessage =
+              errorData?.message || errorData?.error || errorMessage;
           } catch {}
 
-          if ([502, 503, 504, 522, 524].includes(response.status) && attempt < maxAttempts) {
+          if (
+            [502, 503, 504, 522, 524].includes(response.status) &&
+            attempt < maxAttempts
+          ) {
             const delay = backoff(attempt);
             await new Promise((r) => setTimeout(r, delay));
             attempt++;
@@ -83,7 +87,9 @@ class ApiClient {
         }
         return await response.json();
       } catch (error) {
-        const isNetworkError = error instanceof TypeError || (error as any)?.message?.includes('Network error');
+        const isNetworkError =
+          error instanceof TypeError ||
+          (error as any)?.message?.includes("Network error");
         if (isNetworkError && attempt < maxAttempts) {
           const delay = backoff(attempt);
           await new Promise((r) => setTimeout(r, delay));
@@ -92,7 +98,9 @@ class ApiClient {
         }
         console.error("API request failed:", error);
         if (isNetworkError) {
-          throw new Error("Network error: server may be waking up. Please wait and try again.");
+          throw new Error(
+            "Network error: server may be waking up. Please wait and try again."
+          );
         }
         throw error as Error;
       }
