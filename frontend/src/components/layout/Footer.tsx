@@ -36,22 +36,22 @@ export const Footer: React.FC = () => {
             <h3 className="font-semibold">Project Category</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/projects?category=web" className="text-gray-600 hover:text-gray-900">
+                <Link href="/#projects" className="text-gray-600 hover:text-gray-900">
                   Web Application
                 </Link>
               </li>
               <li>
-                <Link href="/projects?category=mobile" className="text-gray-600 hover:text-gray-900">
+                <Link href="/#projects" className="text-gray-600 hover:text-gray-900">
                   Game Application
                 </Link>
               </li>
               <li>
-                  <Link href="/projects?category=backend" className="text-gray-600 hover:text-gray-900">
-                    后端服务
+                <Link href="/#projects" className="text-gray-600 hover:text-gray-900">
+                  后端服务
                 </Link>
               </li>
               <li>
-                <Link href="/projects?category=ai" className="text-gray-600 hover:text-gray-900">
+                <Link href="/#projects" className="text-gray-600 hover:text-gray-900">
                   AI/ML
                 </Link>
               </li>

@@ -35,7 +35,7 @@ export default function Home() {
         </section>
 
         {/* Projects Section */}
-        <section className="space-y-8">
+        <section id="projects" className="space-y-8">
           <div className="text-center space-y-4">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
               My Projects
