@@ -2,8 +2,9 @@
   "name": "portfolio-frontend",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+
   "scripts": {
-    "export": "next export",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
