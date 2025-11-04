@@ -1,21 +1,24 @@
-import axios from 'axios';
+import axios from "axios";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8080" ||
+  "https://myportfolio-gc16.onrender.com";
 
-// 创建axios实例
+// CREATE AXIOS INSTANCE
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
-// 请求拦截器
+// REQUEST INTERCEPTOR
 api.interceptors.request.use(
   (config) => {
-    // 添加认证token
-    const token = localStorage.getItem('auth_token');
+    // ADD AUTH TOKEN
+    const token = localStorage.getItem("auth_token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -26,7 +29,7 @@ api.interceptors.request.use(
   }
 );
 
-// 响应拦截器
+// RESPONSE INTERCEPTOR
 api.interceptors.response.use(
   (response) => {
     return response;
@@ -34,8 +37,8 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // 处理未授权错误
-      localStorage.removeItem('auth_token');
-      window.location.href = '/login';
+      localStorage.removeItem("auth_token");
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }
