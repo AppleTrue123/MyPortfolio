@@ -1,9 +1,7 @@
 import axios from "axios";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:8080" ||
-  "https://myportfolio-gc16.onrender.com";
+  process.env.NEXT_PUBLIC_API_URL ?? "https://myportfolio-gc16.onrender.com";
 
 // CREATE AXIOS INSTANCE
 const api = axios.create({
@@ -13,6 +11,10 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+// Debug: print base URL once
+// eslint-disable-next-line no-console
+console.log("[axios] baseURL =", API_BASE_URL);
 
 // REQUEST INTERCEPTOR
 api.interceptors.request.use(
@@ -35,11 +37,6 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    if (error.response?.status === 401) {
-      // 处理未授权错误
-      localStorage.removeItem("auth_token");
-      window.location.href = "/login";
-    }
     return Promise.reject(error);
   }
 );

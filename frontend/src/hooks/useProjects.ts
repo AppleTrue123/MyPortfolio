@@ -11,9 +11,15 @@ export function useProjects(page = 1, limit = 10) {
       try {
         setLoading(true);
         setError(null);
+        // eslint-disable-next-line no-console
+        console.log('[useProjects] start fetching projects', { page, limit });
         const result = await apiClient.getProjects(page, limit);
+        // eslint-disable-next-line no-console
+        console.log('[useProjects] projects loaded:', result);
         setData(result);
       } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error('[useProjects] error:', err);
         setError(
           err instanceof Error ? err.message : "Failed to fetch projects"
         );
@@ -38,9 +44,15 @@ export function useFeaturedProjects() {
       try {
         setLoading(true);
         setError(null);
+        // eslint-disable-next-line no-console
+        console.log('[useFeaturedProjects] start fetching featured projects');
         const result = await apiClient.getFeaturedProjects();
+        // eslint-disable-next-line no-console
+        console.log('[useFeaturedProjects] featured projects loaded:', result);
         setProjects(result);
       } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error('[useFeaturedProjects] error:', err);
         setError(
           err instanceof Error
             ? err.message

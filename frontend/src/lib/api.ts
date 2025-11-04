@@ -1,4 +1,8 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+// Debug: log base URL once on module load
+// Note: will be inlined at build time for static export
+// eslint-disable-next-line no-console
+console.log("[api] API_BASE_URL =", API_BASE_URL);
 
 export interface ApiResponse<T> {
   data: T;
@@ -64,6 +68,8 @@ class ApiClient {
     // eslint-disable-next-line no-constant-condition
     while (true) {
       try {
+        // eslint-disable-next-line no-console
+        console.log(`[api] fetch → ${url} (attempt ${attempt + 1})`);
         const response = await fetch(url, config);
         if (!response.ok) {
           let errorMessage = `HTTP error! status: ${response.status}`;

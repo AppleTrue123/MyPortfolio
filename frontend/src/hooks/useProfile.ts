@@ -1,27 +1,35 @@
-import { useState, useEffect } from 'react'
-import { apiClient, Profile } from '@/lib/api'
+import { useState, useEffect } from "react";
+import { apiClient, Profile } from "@/lib/api";
 
 export function useProfile() {
-  const [profile, setProfile] = useState<Profile | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        setLoading(true)
-        setError(null)
-        const result = await apiClient.getProfile()
-        setProfile(result)
+        setLoading(true);
+        setError(null);
+        // eslint-disable-next-line no-console
+        console.log("[useProfile] start fetching profile");
+        const result = await apiClient.getProfile();
+        // eslint-disable-next-line no-console
+        console.log("[useProfile] profile loaded:", result);
+        setProfile(result);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to fetch profile')
+        // eslint-disable-next-line no-console
+        console.error("[useProfile] error:", err);
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch profile"
+        );
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
+    };
 
-    fetchProfile()
-  }, [])
+    fetchProfile();
+  }, []);
 
-  return { profile, loading, error }
+  return { profile, loading, error };
 }
